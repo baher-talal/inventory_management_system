@@ -294,12 +294,12 @@
             @endif
             @can('view suppliers')
             <a href="{{ route('suppliers.index') }}" class="nav-link {{ request()->routeIs('suppliers.*') ? 'active' : '' }}">
-                <i class="bi bi-truck"></i><span class="nav-link-label">الشركاء الموردين</span>
+                <i class="bi bi-truck"></i><span class="nav-link-label">الموردين</span>
             </a>
             @endcan
             @can('view distributors')
             <a href="{{ route('distributors.index') }}" class="nav-link {{ request()->routeIs('distributors.*') ? 'active' : '' }}">
-                <i class="bi bi-people"></i><span class="nav-link-label">الشركاء الموزعين</span>
+                <i class="bi bi-people"></i><span class="nav-link-label">الموزعين</span>
             </a>
             @endcan
 

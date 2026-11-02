@@ -12,7 +12,7 @@ class AdminUserSeeder extends Seeder
             [
                 'name'      => 'مدير النظام',
                 'phone'     => '01019500621',
-                'password'  => Hash::make('Admin@123'),
+                'password'  => Hash::make('admin'),
                 'is_active' => true,
             ]
         );
@@ -23,7 +23,7 @@ class AdminUserSeeder extends Seeder
             [
                 'name'      => 'الكاشير',
                 'phone'     => '01000000001',
-                'password'  => Hash::make('Cashier@123'),
+                'password'  => Hash::make('admin'),
                 'is_active' => true,
             ]
         );
