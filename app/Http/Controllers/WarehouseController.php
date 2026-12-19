@@ -4,13 +4,17 @@ namespace App\Http\Controllers;
 
 use App\Models\Warehouse;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
-class WarehouseController extends Controller
+class WarehouseController extends Controller implements HasMiddleware
 {
-    public function __construct()
+    public static function middleware(): array
     {
-        $this->middleware('permission:view warehouses')->only(['index', 'show']);
-        $this->middleware('permission:manage warehouses')->except(['index', 'show']);
+        return [
+            new Middleware('permission:view warehouses', only: ['index', 'show']),
+            new Middleware('permission:manage warehouses', except: ['index', 'show']),
+        ];
     }
 
     public function index()

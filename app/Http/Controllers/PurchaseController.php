@@ -6,15 +6,19 @@ use App\Models\Purchase;
 use App\Models\Supplier;
 use App\Models\Warehouse;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
-class PurchaseController extends Controller
+class PurchaseController extends Controller implements HasMiddleware
 {
-    public function __construct()
+    public static function middleware(): array
     {
-        $this->middleware('permission:view purchases')->only(['index', 'show']);
-        $this->middleware('permission:create purchases')->only(['create', 'store']);
+        return [
+            new Middleware('permission:view purchases', only: ['index', 'show']),
+            new Middleware('permission:create purchases', only: ['create', 'store']),
+        ];
     }
 
     public function index()

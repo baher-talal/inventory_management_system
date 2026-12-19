@@ -8,15 +8,19 @@ use App\Models\StockTransfer;
 use App\Models\Warehouse;
 use App\Models\WarehouseStock;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
-class StockTransferController extends Controller
+class StockTransferController extends Controller implements HasMiddleware
 {
-    public function __construct()
+    public static function middleware(): array
     {
-        $this->middleware('permission:view transfers')->only('index');
-        $this->middleware('permission:manage transfers')->only(['create', 'store']);
+        return [
+            new Middleware('permission:view transfers', only: ['index']),
+            new Middleware('permission:manage transfers', only: ['create', 'store']),
+        ];
     }
 
     public function index()

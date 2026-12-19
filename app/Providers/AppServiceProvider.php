@@ -1,16 +1,26 @@
 <?php
+
 namespace App\Providers;
 
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    public function register() {}
-
-    public function boot()
+    /**
+     * Register any application services.
+     */
+    public function register(): void
     {
-        // Laravel 7 - Bootstrap pagination via view
-        \Illuminate\Pagination\AbstractPaginator::defaultView('pagination::bootstrap-4');
-        \Illuminate\Pagination\AbstractPaginator::defaultSimpleView('pagination::simple-bootstrap-4');
+        //
+    }
+
+    /**
+     * Bootstrap any application services.
+     */
+    public function boot(): void
+    {
+        // The views use Bootstrap 5 (RTL) from CDN.
+        Paginator::useBootstrapFive();
     }
 }

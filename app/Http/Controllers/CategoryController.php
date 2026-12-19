@@ -4,14 +4,18 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
-class CategoryController extends Controller
+class CategoryController extends Controller implements HasMiddleware
 {
-    public function __construct()
+    public static function middleware(): array
     {
-        $this->middleware('permission:view categories')->only('index');
-        $this->middleware('permission:manage categories')->only(['update', 'destroy']);
-        $this->middleware('permission:create products|edit products|manage categories')->only('store');
+        return [
+            new Middleware('permission:view categories', only: ['index']),
+            new Middleware('permission:manage categories', only: ['update', 'destroy']),
+            new Middleware('permission:create products|edit products|manage categories', only: ['store']),
+        ];
     }
 
     public function index()

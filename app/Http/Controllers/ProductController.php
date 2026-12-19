@@ -5,15 +5,19 @@ use App\Models\Product;
 use App\Models\Category;
 use App\Models\Warehouse;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
-class ProductController extends Controller
+class ProductController extends Controller implements HasMiddleware
 {
-    public function __construct()
+    public static function middleware(): array
     {
-        $this->middleware('permission:view products')->only(['index', 'show']);
-        $this->middleware('permission:create products')->only(['create', 'store']);
-        $this->middleware('permission:edit products')->only(['edit', 'update']);
-        $this->middleware('permission:delete products')->only('destroy');
+        return [
+            new Middleware('permission:view products', only: ['index', 'show']),
+            new Middleware('permission:create products', only: ['create', 'store']),
+            new Middleware('permission:edit products', only: ['edit', 'update']),
+            new Middleware('permission:delete products', only: ['destroy']),
+        ];
     }
 
     public function index(Request $request)

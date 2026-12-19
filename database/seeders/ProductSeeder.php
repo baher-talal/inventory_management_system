@@ -1,11 +1,14 @@
 <?php
+
+namespace Database\Seeders;
+
 use Illuminate\Database\Seeder;
 use App\Models\Product;
 use App\Models\Category;
 
 class ProductSeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         $cat = Category::first();
         $catId = $cat ? $cat->id : null;

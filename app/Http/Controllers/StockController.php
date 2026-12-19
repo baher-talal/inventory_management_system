@@ -5,14 +5,18 @@ use App\Models\Product;
 use App\Models\StockMovement;
 use App\Models\Warehouse;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Validation\ValidationException;
 
-class StockController extends Controller
+class StockController extends Controller implements HasMiddleware
 {
-    public function __construct()
+    public static function middleware(): array
     {
-        $this->middleware('permission:view stock')->only(['index', 'adjustments']);
-        $this->middleware('permission:manage stock')->only(['addStock', 'adjustment']);
+        return [
+            new Middleware('permission:view stock', only: ['index', 'adjustments']),
+            new Middleware('permission:manage stock', only: ['addStock', 'adjustment']),
+        ];
     }
 
     public function index(Request $request)

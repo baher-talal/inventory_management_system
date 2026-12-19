@@ -4,14 +4,18 @@ namespace App\Http\Controllers;
 use App\Models\Sale;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 use Carbon\Carbon;
 use Illuminate\Validation\ValidationException;
 
-class ReportController extends Controller
+class ReportController extends Controller implements HasMiddleware
 {
-    public function __construct()
+    public static function middleware(): array
     {
-        $this->middleware('permission:view reports');
+        return [
+            new Middleware('permission:view reports'),
+        ];
     }
 
     public function index()

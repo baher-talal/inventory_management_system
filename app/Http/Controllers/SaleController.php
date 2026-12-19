@@ -7,15 +7,19 @@ use App\Models\Distributor;
 use App\Models\Warehouse;
 use App\Models\WarehouseStock;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
-class SaleController extends Controller
+class SaleController extends Controller implements HasMiddleware
 {
-    public function __construct()
+    public static function middleware(): array
     {
-        $this->middleware('permission:view sales')->only(['index', 'show']);
-        $this->middleware('permission:create sales')->only(['create', 'store']);
+        return [
+            new Middleware('permission:view sales', only: ['index', 'show']),
+            new Middleware('permission:create sales', only: ['create', 'store']),
+        ];
     }
 
     public function index(Request $request)

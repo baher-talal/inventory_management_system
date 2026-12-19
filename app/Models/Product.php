@@ -42,7 +42,7 @@ class Product extends Model
      * خصم كمية من المخزون وتسجيل الحركة.
      * تُستدعى من: SaleController
      */
-    public function deductStock(int $qty, string $reference, int $userId, string $reason = 'sale', int $warehouseId = null): bool
+    public function deductStock(int $qty, string $reference, int $userId, string $reason = 'sale', ?int $warehouseId = null): bool
     {
         $warehouse = $warehouseId ? Warehouse::findOrFail($warehouseId) : Warehouse::defaultWarehouse();
         $deducted = DB::transaction(function () use ($qty, $reference, $userId, $reason, $warehouse) {
@@ -104,7 +104,7 @@ class Product extends Model
      * @param string $notes     ملاحظات إضافية (اختياري)
      * @param string $reference رقم مرجعي للربط بفاتورة (اختياري)
      */
-    public function addStock(int $qty, string $reason, int $userId, string $notes = null, string $reference = null, int $warehouseId = null): void
+    public function addStock(int $qty, string $reason, int $userId, ?string $notes = null, ?string $reference = null, ?int $warehouseId = null): void
     {
         $warehouse = $warehouseId ? Warehouse::findOrFail($warehouseId) : Warehouse::defaultWarehouse();
 

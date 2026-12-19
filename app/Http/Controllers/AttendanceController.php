@@ -7,14 +7,18 @@ use App\Models\Attendance;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Support\Facades\DB;
 
-class AttendanceController extends Controller
+class AttendanceController extends Controller implements HasMiddleware
 {
-    public function __construct()
+    public static function middleware(): array
     {
-        $this->middleware('permission:view attendance')->only(['index', 'report', 'exportDay', 'exportReport']);
-        $this->middleware('permission:manage attendance')->only(['record', 'markAbsent']);
+        return [
+            new Middleware('permission:view attendance', only: ['index', 'report', 'exportDay', 'exportReport']),
+            new Middleware('permission:manage attendance', only: ['record', 'markAbsent']),
+        ];
     }
 
     public function index(Request $request)

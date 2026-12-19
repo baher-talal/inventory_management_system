@@ -4,13 +4,17 @@ namespace App\Http\Controllers;
 
 use App\Models\Distributor;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
-class DistributorController extends Controller
+class DistributorController extends Controller implements HasMiddleware
 {
-    public function __construct()
+    public static function middleware(): array
     {
-        $this->middleware('permission:view distributors')->only('index');
-        $this->middleware('permission:manage distributors')->except('index');
+        return [
+            new Middleware('permission:view distributors', only: ['index']),
+            new Middleware('permission:manage distributors', except: ['index']),
+        ];
     }
 
     public function index()

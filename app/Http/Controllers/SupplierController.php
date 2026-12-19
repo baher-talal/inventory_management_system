@@ -4,13 +4,17 @@ namespace App\Http\Controllers;
 
 use App\Models\Supplier;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
-class SupplierController extends Controller
+class SupplierController extends Controller implements HasMiddleware
 {
-    public function __construct()
+    public static function middleware(): array
     {
-        $this->middleware('permission:view suppliers')->only('index');
-        $this->middleware('permission:manage suppliers')->except('index');
+        return [
+            new Middleware('permission:view suppliers', only: ['index']),
+            new Middleware('permission:manage suppliers', except: ['index']),
+        ];
     }
 
     public function index()

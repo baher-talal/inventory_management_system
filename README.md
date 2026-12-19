@@ -1,13 +1,21 @@
 # 📦 نظام إدارة المخزون
-**Laravel 7 | PHP 7.3 | MySQL | Bootstrap 5 RTL | Google Sheets | WhatsApp**
+**Laravel 12 | PHP 8.2+ | MySQL | Bootstrap 5 RTL | Google Sheets | WhatsApp**
 
 ---
 
 ## 🚀 خطوات التثبيت
 
+> **⚠️ تحذير مهم — قاعدة بيانات جديدة فقط:**
+> تمت ترقية النظام إلى Laravel 12 / PHP 8.2 وضغط الـ migrations القديمة (13 ملفًا) في 3 ملفات baseline.
+> لذلك هذا الإصدار يعمل على **قاعدة بيانات جديدة فارغة** فقط، ولا يمكن ترقية قاعدة بيانات قديمة
+> أنشأتها الـ migrations السابقة بـ `php artisan migrate` مباشرة.
+> لا تشغّل `migrate:fresh` أبدًا على قاعدة بيانات فيها بيانات حقيقية — سيحذف كل الجداول.
+> إذا كانت لديك بيانات قديمة: خذ نسخة احتياطية كاملة أولًا، ثم أنشئ قاعدة بيانات جديدة باسم مختلف
+> (مثل `inventory_db_new`) وجرّب عليها، ونقل البيانات القديمة خطوة منفصلة لاحقة.
+
 ### 1. تثبيت الـ Dependencies
 ```bash
-composer update
+composer install
 ```
 
 ### 2. إعداد ملف البيئة
@@ -17,16 +25,22 @@ php artisan key:generate
 ```
 
 ### 3. إعداد قاعدة البيانات
-في ملف `.env` عدّل:
+في ملف `.env` عدّل (استخدم اسم قاعدة بيانات **جديدة وفارغة** للتجربة):
 ```
-DB_DATABASE=inventory_db
+DB_CONNECTION=mysql
+DB_DATABASE=inventory_db_new
 DB_USERNAME=root
 DB_PASSWORD=your_password
 ```
-ثم:
+ثم تأكد أولًا أن المشروع يشير فعلًا لقاعدة البيانات الجديدة:
 ```bash
-php artisan migrate
-php artisan db:seed
+php artisan config:clear
+php artisan db:show
+```
+يجب أن يظهر اسم قاعدة البيانات الجديدة في النتيجة — إذا ظهر اسم قاعدة البيانات القديمة توقف ولا تكمل.
+بعد التأكد فقط:
+```bash
+php artisan migrate:fresh --seed
 ```
 
 ### 4. تشغيل المشروع
@@ -56,7 +70,7 @@ php artisan serve
 6. افتح الـ Spreadsheet → شارك مع بريد الـ Service Account (Editor)
 7. في `.env`:
 ```
-GOOGLE_SPREADSHEET_ID=1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms
+GOOGLE_SPREADSHEET_ID=your_spreadsheet_id_here
 ```
 
 ### أوراق العمل المطلوبة في الـ Spreadsheet:
@@ -100,14 +114,12 @@ php artisan queue:work --tries=3
 
 ---
 
-## 📦 الـ Packages (كلها تشتغل على PHP 7.3.9)
+## 📦 الـ Packages (PHP 8.2+)
 | Package | الإصدار | الغرض |
 |---------|---------|--------|
-| `laravel/framework` | ^7.0 | الإطار الأساسي |
-| `spatie/laravel-permission` | ^4.0 | الأدوار والصلاحيات |
-| `fruitcake/laravel-cors` | ^2.0 | CORS Headers |
-| `guzzlehttp/guzzle` | ^7.0 | HTTP Client |
-| `fideloper/proxy` | ^4.4 | Trusted Proxies |
+| `laravel/framework` | ^12.0 | الإطار الأساسي |
+| `spatie/laravel-permission` | ^6.0 | الأدوار والصلاحيات |
+| `laravel/tinker` | ^2.10 | أداة تجربة تفاعلية |
 
 > **Google Sheets:** تعمل بـ pure PHP openssl (RS256 JWT) بدون أي package خارجي
 > **WhatsApp:** تعمل بـ curl مباشر بدون Twilio SDK
@@ -135,13 +147,12 @@ php artisan queue:work --tries=3
 - ✅ سجل حضور يومي قابل للبحث والتصفية والتعديل مع كشف الموظفين غير المسجلين
 - ✅ تقارير حضور شهرية تتضمن ساعات العمل وإمكانية التصدير CSV
 
-تُنقل الأرصدة الحالية تلقائياً إلى المستودع الرئيسي عند تطبيق التحديث. يمكن بعد ذلك تحديد المستودع عند التوريد والبيع، وتحويل الأصناف بين المستودعات أو تسوية الرصيد بعد الجرد. كما تتوفر إدارة مستقلة للأقسام والموزعين وربط الموزع بعملية البيع. وتتيح صفحات الحضور البحث باسم الموظف، التصفية بالحالة، تعديل السجلات للمخولين، وتصدير السجل اليومي أو الملخص الشهري إلى CSV.
-
-### تحديث قاعدة البيانات
-بعد تنزيل إصدار يتضمن هذه الإضافات، شغّل:
-```bash
-php artisan migrate
-php artisan db:seed --class=RolesAndPermissionsSeeder
-```
+يمكن تحديد المستودع عند التوريد والبيع، وتحويل الأصناف بين المستودعات أو تسوية الرصيد بعد الجرد. كما تتوفر إدارة مستقلة للأقسام والموزعين وربط الموزع بعملية البيع. وتتيح صفحات الحضور البحث باسم الموظف، التصفية بالحالة، تعديل السجلات للمخولين، وتصدير السجل اليومي أو الملخص الشهري إلى CSV.
 
 يُحفظ الباركود كحقل اختياري وفريد لكل صنف. يدعم البيع قارئ باركود USB الذي يرسل الرمز ثم Enter؛ ويمكن كذلك إدخال SKU يدويًا.
+
+### الاختبارات
+```bash
+php artisan test
+```
+تعمل الاختبارات على SQLite في الذاكرة ولا تلمس قاعدة بياناتك.

@@ -24,7 +24,7 @@ class Attendance extends Model
         $out = Carbon::parse($this->date->format('Y-m-d') . ' ' . $this->check_out);
         if ($out->lessThanOrEqualTo($in)) return 0;
 
-        return $in->diffInMinutes($out);
+        return (int) $in->diffInMinutes($out);
     }
 
     public function getStatusColorAttribute()
